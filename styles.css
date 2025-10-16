@@ -1,4 +1,3 @@
-/* Reset some default styles */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -58,79 +57,34 @@ p {
   margin-bottom: 1rem;
 }
 
-ul {
-  list-style-type: disc;
-  margin-left: 1.5rem;
-  margin-bottom: 1rem;
+.profile-image {
+  display: block;
+  margin: 2rem auto;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s ease-out, transform 1s ease-out;
+  animation: pulse 4s infinite ease-in-out alternate;
 }
 
-.skills-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+.profile-image.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-.skills-list li {
-  background-color: #007affff;
-  color: #fff;
-  padding: 0.3rem 0.8rem;
-  border-radius: 15px;
-  font-size: 0.9rem;
-}
-
-.project-list li,
-.org-list li {
-  margin-bottom: 1.5rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid #ddd;
-}
-
-a {
-  color: #007acc;
-  text-decoration: none;
-}
-
-a:hover {
-  text-decoration: underline;
-}
-
-/* Contact Form */
-form {
-  max-width: 500px;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-label {
-  font-weight: 600;
-}
-
-input[type="text"],
-input[type="email"],
-textarea {
-  padding: 0.5rem;
-  font-size: 1rem;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  resize: vertical;
-}
-
-button {
-  width: 120px;
-  background-color: #007acc;
-  color: white;
-  font-weight: 700;
-  padding: 0.7rem;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  align-self: flex-start;
-  transition: background-color 0.3s ease;
-}
-
-button:hover {
-  background-color: #005f99;
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  }
+  100% {
+    transform: scale(1.05);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+  }
 }
 
 footer {
@@ -142,7 +96,6 @@ footer {
   font-size: 0.9rem;
 }
 
-/* Responsive */
 @media (max-width: 600px) {
   nav .nav-list {
     flex-direction: column;
@@ -151,5 +104,10 @@ footer {
 
   main {
     margin: 1rem;
+  }
+
+  .profile-image {
+    width: 180px;
+    height: 180px;
   }
 }

@@ -1,22 +1,15 @@
-// Simple script to highlight active nav link based on URL
 document.addEventListener('DOMContentLoaded', () => {
-  const currentPath = window.location.pathname.split('/').pop();
-  const navLinks = document.querySelectorAll('nav .nav-list li a');
+  const profileImage = document.querySelector('.profile-image');
+  if (!profileImage) return;
 
-  navLinks.forEach(link => {
-    if (link.getAttribute('href') === currentPath || (link.getAttribute('href') === 'index.html' && currentPath === '')) {
-      link.classList.add('active');
-    } else {
-      link.classList.remove('active');
-    }
-  });
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        profileImage.classList.add('visible');
+        observer.unobserve(profileImage);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  observer.observe(profileImage);
 });
-const menuToggle = document.getElementById('menu-toggle');
-const navLinks = document.getElementById('nav-links');
-
-menuToggle.addEventListener('click', () => {
-  navLinks.classList.toggle('show');
-});
-
-
- 
